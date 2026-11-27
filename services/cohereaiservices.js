@@ -1,7 +1,7 @@
-const { CohereClient } = require("cohere-ai");
+const { CohereClientV2 } = require("cohere-ai");
 require("dotenv").config();
 
-const cohere = new CohereClient({
+const cohere = new CohereClientV2({
   token: process.env.COHERE_API_KEY,
 });
 
@@ -21,10 +21,16 @@ const enhanceAndSplitPromptWithCohere = async (userPrompt) => {
   
     const response = await cohere.chat({
       model: "command-a-plus-05-2026",
-      message: prompt,
+      messages: [
+        {
+          role: "user",
+          content: prompt,
+        }
+      ],
     });
   
-    return response.text;
+    return response.message.content
+  .find((item) => item.type === "text")?.text ?? "";
   } catch (error) {
     console.log(error.message || error)
   }
