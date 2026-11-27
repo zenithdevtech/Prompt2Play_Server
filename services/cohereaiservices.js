@@ -20,7 +20,7 @@ const enhanceAndSplitPromptWithCohere = async (userPrompt) => {
     `;
   
     const response = await cohere.chat({
-      model: "command-r-plus",
+      model: "command-a-plus-05-2026",
       message: prompt,
     });
   
